@@ -1,0 +1,61 @@
+﻿@model TasksToDo.Models.RegisterViewModel
+
+<h2>Register</h2>
+
+<div class="form-container">
+    <div class="form-box">
+        @using (Html.BeginForm("Register", "User", FormMethod.Post, new { @class = "form-horizontal", role = "form" }))
+        {
+            @Html.AntiForgeryToken()
+
+            <!-- Display validation errors -->
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+            <div class="form-group">
+                @Html.LabelFor(m => m.User_Name, new { @class = "control-label" })
+                @Html.TextBoxFor(m => m.User_Name, new { @class = "form-control", placeholder = "First Name" })
+                @Html.ValidationMessageFor(m => m.User_Name, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(m => m.User_Surname, new { @class = "control-label" })
+                @Html.TextBoxFor(m => m.User_Surname, new { @class = "form-control", placeholder = "Last Name" })
+                @Html.ValidationMessageFor(m => m.User_Surname, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(m => m.User_Email, new { @class = "control-label" })
+                @Html.TextBoxFor(m => m.User_Email, new { @class = "form-control", placeholder = "Email" })
+                @Html.ValidationMessageFor(m => m.User_Email, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(m => m.User_Profession, new { @class = "control-label" })
+                @Html.TextBoxFor(m => m.User_Profession, new { @class = "form-control", placeholder = "Profession" })
+                @Html.ValidationMessageFor(m => m.User_Profession, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(m => m.User_ContactNumber, new { @class = "control-label" })
+                @Html.TextBoxFor(m => m.User_ContactNumber, new { @class = "form-control", placeholder = "Contact Number" })
+                @Html.ValidationMessageFor(m => m.User_ContactNumber, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(m => m.Password, new { @class = "control-label" })
+                @Html.PasswordFor(m => m.Password, new { @class = "form-control", placeholder = "Password" })
+                @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(m => m.ConfirmPassword, new { @class = "control-label" })
+                @Html.PasswordFor(m => m.ConfirmPassword, new { @class = "form-control", placeholder = "Confirm Password" })
+                @Html.ValidationMessageFor(m => m.ConfirmPassword, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group">
+                <button type="submit" class="btn btn-primary">Register</button>
+            </div>
+        }
+    </div>
+</div>

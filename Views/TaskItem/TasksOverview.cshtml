@@ -1,0 +1,55 @@
+﻿@model IEnumerable<TasksToDo.Models.TaskItem>
+
+@{
+    ViewBag.Title = "All Tasks Overview";
+}
+
+<h2>All Tasks Overview</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Task Name</th>
+            <th>Description</th>
+            <th>Priority</th>
+            <th>Deadline</th>
+            <th>Status</th>
+            <th>Created Date</th>
+            <th>Updated Date</th>
+            <th>Estimated Duration</th>
+            <th>Actual Duration</th>
+            <th>Start Date</th>
+            <th>Completion Date</th>
+            <th>Assigned User</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var task in Model)
+        {
+            <tr>
+                <td>@task.Task_Name</td>
+                <td>@task.Task_Description</td>
+                <td>@task.Task_Priority</td>
+                <td>@task.Task_Deadline.ToShortDateString()</td>
+                <td>@task.Task_Status</td>
+                <td>@task.Task_CreatedDate.ToShortDateString()</td>
+                <td>@(task.Task_UpdatedDate.HasValue ? task.Task_UpdatedDate.Value.ToShortDateString() : "N/A")</td>
+                <td>@task.Task_EstimatedDuration hours</td>
+                <td>
+                    @if (task.Task_ActualDuration.HasValue)
+                    {
+                        var duration = task.Task_ActualDuration.Value;
+                        @($"{duration.Days} days, {duration.Hours} hours, {duration.Minutes} minutes, {duration.Seconds} seconds")
+                    }
+                    else
+                    {
+                        @("N/A")
+                    }
+                </td>
+                <td>@(task.Task_StartDate.HasValue ? task.Task_StartDate.Value.ToString("g") : "N/A")</td>
+                <td>@(task.Task_CompletionDate.HasValue ? task.Task_CompletionDate.Value.ToString("g") : "N/A")</td>
+                <td>@(task.AssignedUser != null ? task.AssignedUser.User_Name + " " + task.AssignedUser.User_Surname : "Unassigned")</td>
+            </tr>
+        }
+    </tbody>
+</table>

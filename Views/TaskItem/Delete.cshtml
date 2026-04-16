@@ -1,0 +1,40 @@
+﻿@model TasksToDo.Models.TaskItem
+
+@{
+    ViewBag.Title = "Delete Task";
+}
+
+<h2>Delete Task</h2>
+
+<p>Are you sure you want to delete this task?</p>
+
+<div>
+    <h4>Task Details</h4>
+    <dl class="dl-horizontal">
+        <dt>Task Name:</dt>
+        <dd>@Model.Task_Name</dd>
+
+        <dt>Task Description:</dt>
+        <dd>@Model.Task_Description</dd>
+
+        <dt>Status:</dt>
+        <dd>@Model.Task_Status</dd>
+
+        <dt>Priority:</dt>
+        <dd>@Model.Task_Priority</dd>
+
+        <dt>Deadline:</dt>
+        <dd>@Model.Task_Deadline.ToShortDateString()</dd>
+    </dl>
+</div>
+
+<!-- Form to confirm deletion -->
+@using (Html.BeginForm("Delete", "TaskItem", FormMethod.Post))
+{
+    @Html.HiddenFor(model => model.Task_Id) <!-- Pass Task_Id in a hidden field -->
+
+    <div class="form-group">
+        <button type="submit" class="btn btn-danger">Delete</button>
+        @Html.ActionLink("Cancel", "tasks", null, new { @class = "btn btn-secondary" })
+    </div>
+}

@@ -1,0 +1,45 @@
+﻿@model TasksToDo.Models.TaskItem
+
+@{
+    ViewBag.Title = "Edit Task";
+}
+
+<h2>Edit Task</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.HiddenFor(model => model.Task_Id) <!-- Hidden field to pass Task_Id -->
+
+    <!-- Task Name -->
+    <div class="form-group">
+        @Html.LabelFor(model => model.Task_Name)
+        @Html.TextBoxFor(model => model.Task_Name, new { @class = "form-control" })
+    </div>
+
+    <!-- Task Description -->
+    <div class="form-group">
+        @Html.LabelFor(model => model.Task_Description)
+        @Html.TextAreaFor(model => model.Task_Description, new { @class = "form-control" })
+    </div>
+
+    <!-- Task Status -->
+    <div class="form-group">
+        @Html.LabelFor(model => model.Task_Status)
+        @Html.DropDownListFor(model => model.Task_Status, new SelectList(new[] { "Pending", "In Progress", "Completed" }), "Select Status", new { @class = "form-control" })
+    </div>
+
+    <!-- Task Priority -->
+    <div class="form-group">
+        @Html.LabelFor(model => model.Task_Priority)
+        @Html.DropDownListFor(model => model.Task_Priority, new SelectList(new[] { "Low", "Medium", "High" }), "Select Priority", new { @class = "form-control" })
+    </div>
+
+    <!-- Task Deadline -->
+    <div class="form-group">
+        @Html.LabelFor(model => model.Task_Deadline)
+        @Html.TextBoxFor(model => model.Task_Deadline, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+    </div>
+
+    <!-- Submit Button -->
+    <button type="submit" class="btn btn-primary">Save Changes</button>
+}

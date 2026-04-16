@@ -1,0 +1,27 @@
+﻿@model TasksToDo.Models.User
+<link rel="stylesheet" href="~/Content/user-profile-styles.css" />
+<div class="center-container">
+    <h2>User Profile</h2>
+
+    <div class="profile-header">
+        <div class="icon-circle">
+            <img src="~/Content/images/user-icon.png" alt="Profile Icon" class="profile-icon">
+        </div>
+        <h3>@Model.User_Name @Model.User_Surname</h3>
+        <p>@Model.User_Profession</p>
+    </div>
+
+    <div class="profile-details">
+        <h4>Contact Info:</h4>
+        <p><strong>Email:</strong> @Model.User_Email</p>
+        <p><strong>Phone:</strong> @Model.User_ContactNumber</p>
+
+        <h4>Bio:</h4>
+        <textarea id="bio-editor" rows="5" class="form-control">@Model.User_Bio</textarea>
+    </div>
+
+    <div class="btn-container">
+        <button type="button" class="btn btn-primary btn-custom">Save Bio</button>
+        <a href="@Url.Action("MyTasks", "Profile", new { userId = Model.User_Id })" class="btn btn-secondary btn-custom">My Tasks</a>
+    </div>
+</div>

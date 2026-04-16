@@ -1,0 +1,36 @@
+﻿@model TasksToDo.Models.TaskItem
+@{
+    ViewBag.Title = "Task Details";
+}
+<link rel="stylesheet" href="~/Content/view-single-task-styles.css">
+
+<div class="task-card">
+    <h2>Task: @Model.Task_Name</h2>
+    <p>@Model.Task_Description</p>
+
+    <p>
+        <strong>Status:</strong> @Model.Task_Status <br>
+        <strong>Start Date:</strong> @(Model.Task_StartDate.HasValue ? Model.Task_StartDate.Value.ToString("g") : "Not started") <br>
+        <strong>Completion Date:</strong> @(Model.Task_CompletionDate.HasValue ? Model.Task_CompletionDate.Value.ToString("g") : "Not completed") <br>
+        <strong>Actual Duration:</strong> @(Model.Task_ActualDuration.HasValue ? Model.Task_ActualDuration + " hours" : "Not yet calculated")
+    </p>
+
+    @using (Html.BeginForm("StartTask", "Profile", FormMethod.Post))
+    {
+        @Html.Hidden("Task_Id", Model.Task_Id)
+        <button type="submit" class="btn btn-primary" @((Model.Task_Status == "In Progress" || Model.Task_Status == "Completed") ? "disabled" : "")>
+            Start Task
+        </button>
+    }
+
+    @using (Html.BeginForm("CompleteTask", "Profile", FormMethod.Post))
+    {
+        @Html.Hidden("Task_Id", Model.Task_Id)
+        <button type="submit" class="btn btn-success" @(Model.Task_Status == "Completed" || Model.Task_Status == "Pending" ? "disabled" : "")>
+            Complete Task
+        </button>
+    }
+
+    <!-- Back Button -->
+    <button type="button" class="btn btn-primary btn-back" onclick="history.back()">Back</button>
+</div>

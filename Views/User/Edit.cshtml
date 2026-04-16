@@ -1,0 +1,29 @@
+﻿@model TasksToDo.Models.User
+
+@{
+    ViewBag.Title = "Edit User";
+}
+
+<h2>Edit User</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.HiddenFor(model => model.User_Id) <!-- Hidden field to hold the user ID -->
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.User_Name)
+        @Html.TextBoxFor(model => model.User_Name, new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.User_Email)
+        @Html.TextBoxFor(model => model.User_Email, new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.User_Profession)
+        @Html.TextBoxFor(model => model.User_Profession, new { @class = "form-control" })
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save Changes</button>
+}

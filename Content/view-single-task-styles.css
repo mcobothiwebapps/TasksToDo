@@ -1,0 +1,30 @@
+﻿/* Center the task view and style it as a card */
+.task-card {
+    max-width: 600px;
+    margin: 20px auto;
+    padding: 20px;
+    border-radius: 8px;
+    background-color: #f8f9fa;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+    .task-card h2 {
+        color: #007bff;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .task-card .task-label {
+        font-weight: bold;
+        font-size: 18px;
+    }
+
+    .task-card .task-value {
+        font-size: 16px;
+        margin-bottom: 15px;
+    }
+
+.btn-back {
+    width: 100%;
+    margin-top: 20px;
+}

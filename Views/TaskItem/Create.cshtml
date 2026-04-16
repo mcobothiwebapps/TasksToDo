@@ -1,0 +1,47 @@
+﻿@model TasksToDo.Models.TaskItem
+@{
+    ViewBag.Title = "Create";
+}
+
+<h2>Create New Task</h2>
+
+
+@using (Html.BeginForm("Create", "TaskItem", FormMethod.Post))
+{
+    <div>
+        <!-- Task Name -->
+        <label for="Task_Name">Task Name:</label>
+        @Html.TextBoxFor(model => model.Task_Name, new { @class = "form-control" })
+    </div>
+
+    <div>
+        <!-- Task Description -->
+        <label for="Task_Description">Task Description:</label>
+        @Html.TextAreaFor(model => model.Task_Description, new { @class = "form-control" })
+    </div>
+
+    <div>
+        <!-- Task Status -->
+        <label for="Task_Status">Task Status:</label>
+        @Html.DropDownListFor(model => model.Task_Status,
+            new SelectList(new[] { "Pending", "In Progress", "Completed" }),
+            "Select Status", new { @class = "form-control" })
+    </div>
+
+    <div>
+        <!-- Task Priority -->
+        <label for="Task_Priority">Task Priority:</label>
+        @Html.DropDownListFor(model => model.Task_Priority,
+            new SelectList(new[] { "Low", "Medium", "High" }),
+            "Select Priority", new { @class = "form-control" })
+    </div>
+
+    <div>
+        <!-- Task Deadline -->
+        <label for="Task_Deadline">Task Deadline:</label>
+        @Html.TextBoxFor(model => model.Task_Deadline, new { @type = "date", @class = "form-control" })
+    </div>
+
+    <!-- Submit Button -->
+    <button type="submit" class="btn btn-primary">Create Task</button>
+}

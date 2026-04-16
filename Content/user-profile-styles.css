@@ -1,0 +1,43 @@
+﻿/* Center Align Container */
+.center-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 80vh;
+    text-align: center;
+}
+
+.profile-header img {
+    width: 100px;
+    border-radius: 50%;
+    margin-bottom: 20px;
+}
+
+.profile-details {
+    width: 80%; /* Matches the width of the bio and buttons */
+    max-width: 500px;
+    text-align: left; /* Aligns content within the container */
+}
+
+    .profile-details h4, .profile-details p, .profile-details textarea {
+        width: 100%;
+        max-width: 500px;
+    }
+
+    .profile-details textarea {
+        margin-bottom: 20px;
+        width: 100%;
+    }
+
+.btn-container {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 500px;
+}
+
+.btn-custom {
+    flex: 1; /* Makes both buttons the same width */
+    margin: 0 5px;
+}

@@ -1,0 +1,25 @@
+﻿@model TasksToDo.Models.AssignTaskToUserViewModel
+
+@{
+    ViewBag.Title = "Assign Task to User";
+}
+
+<h2>Assign Task: @Model.Task.Task_Name</h2>
+
+@using (Html.BeginForm("AssignToUser", "TaskItem", FormMethod.Post))
+{
+    <!-- Hidden field to pass Task_Id -->
+    @Html.Hidden("Task_Id", Model.Task.Task_Id)
+    @*@Html.HiddenFor(model => model.Task.Task_Id)*@
+
+    <div class="form-group">
+        @Html.Label("Select User")
+        @Html.DropDownListFor(model => model.SelectedUserId, Model.UserList, "Select a User", new { @class = "form-control" })
+    </div>
+
+    <button type="submit" class="btn btn-success">Assign Task</button>
+
+}
+<!--@Html.Hidden("Task_Id", 6)--> <!-- Hardcode Task_Id for testing -->
+<!--@Html.Hidden("selectedUserId", 5)--> <!-- Hardcode selectedUserId for testing -->
+<!--<button type="submit">Submit</button>-->

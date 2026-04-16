@@ -1,0 +1,69 @@
+﻿@model TasksToDo.Models.User
+
+@{
+    ViewBag.Title = "Create New User";
+}
+
+<h2>Create New User</h2>
+
+@using (Html.BeginForm("Create", "User", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    <!-- Display validation errors -->
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+    <!-- User Name Field -->
+    <div class="form-group">
+        @Html.LabelFor(model => model.User_Name)
+        @Html.TextBoxFor(model => model.User_Name, new { @class = "form-control" })
+        @Html.ValidationMessageFor(model => model.User_Name, "", new { @class = "text-danger" })
+    </div>
+
+    <!-- User Surname Field -->
+    <div class="form-group">
+        @Html.LabelFor(model => model.User_Surname)
+        @Html.TextBoxFor(model => model.User_Surname, new { @class = "form-control" })
+        @Html.ValidationMessageFor(model => model.User_Surname, "", new { @class = "text-danger" })
+    </div>
+
+    <!-- User Email Field -->
+    <div class="form-group">
+        @Html.LabelFor(model => model.User_Email)
+        @Html.TextBoxFor(model => model.User_Email, new { @class = "form-control" })
+        @Html.ValidationMessageFor(model => model.User_Email, "", new { @class = "text-danger" })
+    </div>
+
+    <!-- User Profession Field -->
+    <div class="form-group">
+        @Html.LabelFor(model => model.User_Profession)
+        @Html.TextBoxFor(model => model.User_Profession, new { @class = "form-control" })
+        @Html.ValidationMessageFor(model => model.User_Profession, "", new { @class = "text-danger" })
+    </div>
+
+    <!-- User Role -->
+    <div class="form-group">
+        @Html.LabelFor(model => model.User_Role)
+        @Html.DropDownListFor(model => model.User_Role,
+            new SelectList(Enum.GetValues(typeof(TasksToDo.Models.Roles_List)).Cast<TasksToDo.Models.Roles_List>().Select(x => new SelectListItem
+            {
+                Text = x.ToString(),
+                Value = ((int)x).ToString()
+            }), "Value", "Text"),
+            "Select Role",
+            new { @class = "form-control" })
+        @Html.ValidationMessageFor(model => model.User_Role, "", new { @class = "text-danger" })
+    </div>
+
+
+
+    <!-- Autofilled User Password Field -->
+    <div class="form-group">
+        @Html.LabelFor(model => model.User_Password)
+        @Html.TextBoxFor(model => model.User_Password, new { @class = "form-control", @readonly = "readonly" })
+        @Html.ValidationMessageFor(model => model.User_Password, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        <button type="submit" class="btn btn-success">Create User</button>
+    </div>
+}
